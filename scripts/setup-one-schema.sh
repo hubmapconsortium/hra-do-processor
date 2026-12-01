@@ -75,20 +75,3 @@ done
 echo -n "-> Patching ds-graph JSON-LD Context..."
 node src/patch-ds-graph-context.js schemas/generated/json-ld/ds-graph.context.jsonld
 echo -e "\r-> Patching ds-graph JSON-LD Context... done"
-
-# Generate ER diagrams
-OUT=er-diagrams.md
-
-echo "# HRA DO Processor Diagrams" > $OUT
-
-for genSchemaFile in `ls schemas/generated/linkml/*${DO_TYPE}*.yaml | grep -v 'metadata'` schemas/generated/linkml/basic-metadata.yaml; do
-  type=$(basename ${genSchemaFile%.yaml})
-  echo "## $type" >> $OUT
-
-  echo "" >> $OUT
-  gen-erdiagram $genSchemaFile >> $OUT
-  echo "" >> $OUT
-done
-
-mkdir -p schemas/generated/docs/er-diagrams docs/er-diagrams
-mmdc -p puppeteer-config.json -i er-diagrams.md -o docs/er-diagrams/index.md
