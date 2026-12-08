@@ -50,6 +50,10 @@ export async function getRawData(context) {
     csvData = readFileSync(resolve(path, 'raw', dataUrl)).toString();
   }
   const omapData = makeOMAPData(csvData);
+  // The OMAP template calls the column 'dilution_factor'; older tables call it 'dilution'
+  for (const row of omapData) {
+    row.dilution = row.dilution_factor ?? row.dilution;
+  }
   return omapData;
 }
 
