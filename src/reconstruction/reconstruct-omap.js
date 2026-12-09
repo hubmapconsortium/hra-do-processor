@@ -71,7 +71,9 @@ function transformRecords(context) {
       // Extract protein information - need to parse from detected_protein_id_str
       const detectedProteinId = row['detected_protein_id_str'] || '';
       transformedRow['uniprot_accession_number'] = row['uniprot_id_str'] || '';
-      transformedRow['HGNC_ID'] = row['detected_protein_id_str']?.replaceAll('http://identifiers.org/hgnc/', 'HGNC:') || '';
+      transformedRow['HGNC_ID'] = row['detected_protein_id_str']
+        ?.replaceAll('http://identifiers.org/hgnc/', 'HGNC:')
+        .replaceAll('http://identifiers.org/MGI:', 'MGI:') || '';
       transformedRow['target_symbol'] = row['detected_protein_label_str'] || '';
       // Antibody host information
       transformedRow['host'] = row['host'] || '';

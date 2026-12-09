@@ -108,6 +108,19 @@ export async function enrichOmapData(context) {
         ontologyExtractionPaths.push(hgncExtractPath);
       }
 
+      const mgiEntitiesPath = collectEntities(context, 'mgi', baseInputPath);
+      if (!isFileEmpty(mgiEntitiesPath)) {
+        info('Extracting MGI.');
+        const mgiExtractPath = extractClassHierarchy(
+          context,
+          'mgi',
+          'http://purl.obolibrary.org/obo/SO_0000704',
+          mgiEntitiesPath
+        );
+        logOutput(mgiExtractPath);
+        ontologyExtractionPaths.push(mgiExtractPath);
+      }
+
       info('Merging files:');
       for (const inputPath of ontologyExtractionPaths) {
         more(` -> ${inputPath}`);

@@ -15,7 +15,8 @@ const PREFIX_MAPPINGS = {
   'http://purl.obolibrary.org/obo/PCL_': 'PCL:',
   'http://purl.obolibrary.org/obo/LMHA_': 'LMHA:',
   'http://purl.org/sig/ont/fma/fma': 'FMA:',
-  'http://identifiers.org/hgnc/': 'HGNC:'
+  'http://identifiers.org/hgnc/': 'HGNC:',
+  'http://identifiers.org/MGI:': 'MGI:'
 };
 
 export function shortenId(uri) {

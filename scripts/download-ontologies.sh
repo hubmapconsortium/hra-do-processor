@@ -82,6 +82,17 @@ robot convert -i "$MIRROR_DIR/hgnc.owl" \
      --format owl \
      -o "$MIRROR_DIR/hgnc.owl"
 
+echo "Downloading the latest MGI marker list and building the MGI gene ontology..."
+curl -fL "https://www.informatics.jax.org/downloads/reports/MRK_List2.rpt" \
+     --create-dirs -o "$MIRROR_DIR/MRK_List2.rpt" \
+     --retry 4 \
+     --max-time 600 && \
+node "$DIR/mgi2owl.js" "$MIRROR_DIR/MRK_List2.rpt" "$MIRROR_DIR/mgi.ttl" && \
+robot convert -i "$MIRROR_DIR/mgi.ttl" \
+     --format owl \
+     -o "$MIRROR_DIR/mgi.owl" && \
+rm -f "$MIRROR_DIR/MRK_List2.rpt" "$MIRROR_DIR/mgi.ttl"
+
 echo "Downloading the latest RO ontology..."
 curl -fL "$OBO_BASE_URL/ro/core.owl" \
      --create-dirs -o "$MIRROR_DIR/ro.owl" \

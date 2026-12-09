@@ -308,7 +308,8 @@ function getAntibodyIri(antibodyId) {
 }
 
 function normalizeProteinId(text) {
-  if (!text.startsWith('HGNC:')) {
+  // Human genes are HGNC IDs (a bare number is taken as one); mouse genes are MGI IDs
+  if (!text.startsWith('HGNC:') && !text.startsWith('MGI:')) {
     return `HGNC:${text}`;
   }
   return removeWhitespaces(text);

@@ -6,6 +6,7 @@ prefixes:
   UBERON: http://purl.obolibrary.org/obo/UBERON_
   FMA: http://purl.org/sig/ont/fma/fma
   HGNC: http://identifiers.org/hgnc/
+  MGI: "http://identifiers.org/MGI:"
   IAO: http://purl.obolibrary.org/obo/IAO_
 
 default_prefix: ccf
@@ -57,7 +58,7 @@ classes:
     slot_usage:
       id:
         structured_pattern:
-          syntax: "HGNC:\\d+"
+          syntax: "(HGNC|MGI):\\d+"
           interpolated: true
           partial_match: false
 
